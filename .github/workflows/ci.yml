@@ -1,0 +1,33 @@
+# Continuous Integration
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  auth-catalogue:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        # Run all steps inside this service's folder
+        working-directory: services/auth-catalogue
+    steps:
+      # Download the repository code onto the runner
+      - uses: actions/checkout@v4
+
+      # Install Node 24 and cache npm downloads
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: services/auth-catalogue/package-lock.json
+
+      # Reproducible install from package-lock.json
+      - run: npm ci
+
+      # Static analysis
+      - run: npm run lint
+
+      # Unit tests
+      - run: npm test
