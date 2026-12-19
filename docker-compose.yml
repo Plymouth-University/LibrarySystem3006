@@ -1,0 +1,25 @@
+# Docker Compose file for the Library System
+# docker compose up --build
+# Database container MongoDB
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+
+# Authentication and book catalogue microservice
+  auth-catalogue:
+    build: ./services/auth-catalogue
+    restart: unless-stopped
+    environment:
+      PORT: 4000
+      MONGO_URL: mongodb://mongo:27017/library_auth
+    ports:
+      # Reachable at localhost:4000
+      - "4000:4000"
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:
