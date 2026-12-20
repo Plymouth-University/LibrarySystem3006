@@ -10,7 +10,7 @@ function authenticate(req, res, next) {
   try {
     req.user = authService.verifyToken(token);
     next();
-  } catch (err) {
+  } catch {
     res.status(401).json({ error: 'Invalid or expired token' });
   }
 }
